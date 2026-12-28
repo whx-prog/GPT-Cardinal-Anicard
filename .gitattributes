@@ -1,0 +1,7 @@
+* text=auto
+vendor/game.js -text linguist-generated=true
+vendor/materials.js -text linguist-generated=true
+世界版实机图集.html -text linguist-generated=true
+*.jpg binary
+*.png binary
+*.webp binary

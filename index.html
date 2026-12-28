@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天穹回响 · 第一层 | SKYREACH</title>
+<link rel="stylesheet" href="src/style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="crest" viewBox="0 0 120 138"><g fill="none" stroke="currentColor">
+<path d="M60 4L89 60 60 134 31 60Z M60 19L80 61 60 109 40 61Z"/>
+<circle cx="60" cy="63" r="42" stroke-dasharray="1 3"/><circle cx="60" cy="63" r="39" stroke-width=".6"/>
+<path d="M60 24V110 M4 40L60 74 116 40 97 70 60 86 23 70Z M9 50L25 77 60 96 95 77 111 50 M39 18L60 10 81 18 M29 97L60 120 91 97"/>
+<path d="M60 29L65 58 60 69 55 58Z M60 81L16 50 26 65Z M60 81L104 50 94 65Z" fill="currentColor"/>
+</g></symbol>
+<symbol id="atk" viewBox="0 0 40 40"><path d="M12 29L28 8 36 4 33 13 15 31M7 21L20 34M5 35L13 27M24 15L13 28"/></symbol>
+<symbol id="wave" viewBox="0 0 40 40"><path d="M4 30Q17 3 36 8Q21 12 14 26L27 21L11 35ZM22 30L33 20M27 33L37 24"/></symbol>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 2L24 15 37 20 24 24 20 38 16 24 3 20 16 15Z M8 7L12 11M32 7L28 11M32 33L28 29M8 33L12 29"/></symbol>
+<symbol id="vial" viewBox="0 0 40 40"><path d="M14 4H26V8H14ZM16 9V14A11 11 0 1 0 24 14V9M10 23Q15 19 20 23T30 23M15 27L18 30"/></symbol>
+<symbol id="guard" viewBox="0 0 40 40"><path d="M20 3L34 9Q34 28 20 36Q6 28 6 9ZM20 9V29M12 13L20 9 28 13"/></symbol>
+</defs></svg>
+<canvas id="game"></canvas>
+<div id="boot" class="layer"><svg class="brand"><use href="#crest"/></svg><div class="eng">S K Y R E A C H</div><div id="progress"><i></i></div><span id="boottext">正在唤醒浮空城</span></div>
+<div id="title" class="layer" hidden>
+<div class="edition"><b>01</b><span>浮空世界　/　第一层</span></div>
+<section class="logo"><svg class="brand"><use href="#crest"/></svg><div class="eng">SKYREACH</div><h1>天穹回响</h1>
+<div class="sub"><i></i>第 一 层　 ·　 万 里 晨 钟<i></i></div>
+<nav><button id="start"><span>开始冒险</span></button><button id="continue" hidden>继续旅程</button><button id="tour">自由观景</button><button id="options">游戏设置</button></nav></section>
+<footer><span>SKYREACH　 /　 THE FIRST STRATUM</span><span>鼠标选择　 ·　 ENTER 确认　　　V 2.0</span></footer>
+</div>
+<div id="hud" class="layer" hidden>
+<div class="status"><div class="level"><small>LV</small><b id="level">1</b></div><div class="bars"><div class="name">逐风者<span id="health"></span></div><div class="bar"><i id="hp"></i></div><div class="bar"><i id="sp"></i></div><div class="bar"><i id="xp"></i></div></div></div>
+<div id="compass"><div id="ticks"></div><span id="pointer">◆</span><span id="north">▽</span></div>
+<div id="mini"><canvas id="radar" width="320" height="320"></canvas><b>N</b><span id="place"></span></div>
+<div id="quest"><small>✧　主线任务</small><strong id="mission"></strong><div id="subtitle"></div></div>
+<div id="bossbar" hidden><small>终阶首领</small>　守望者　诺铎<div class="bar"><i id="bhp"></i></div></div>
+<div id="zone"><div id="zoneName"></div><div id="zoneSub"></div></div>
+<div id="combo"></div><div id="loot"></div>
+<div class="hints"><div><kbd>M</kbd> 地图　<kbd>L</kbd> 手册　<kbd>G</kbd> 滑行　<kbd>I</kbd> 装备　<kbd>F</kbd> 自由视角　<kbd>Esc</kbd> 菜单</div><div><kbd>Shift</kbd> 冲刺　<kbd>空格</kbd> 闪避　<kbd>Tab</kbd> 锁定　<kbd>C</kbd> 跳跃</div></div>
+<div class="skills">
+<div><section><svg><use href="#guard"/></svg></section><span>右键 · 防御</span></div>
+<div><section><svg><use href="#atk"/></svg></section><span>左键 · 连斩</span></div>
+<div id="skillQ"><section><svg><use href="#wave"/></svg><b></b></section><span>Q · 破风</span></div>
+<div id="skillR"><section><svg><use href="#star"/></svg><b></b></section><span>R · 星陨</span></div>
+<div id="skillH"><section><svg><use href="#vial"/></svg><b></b></section><span id="heals">3 · 药剂</span></div>
+</div>
+<div id="hint"></div>
+</div>
+<div id="float" class="layer"></div>
+<div id="flight" class="layer" hidden><div>✧　自由观景　 /　 <span id="altitude"></span></div><p>WASD 移动　 Q / E 降升　 Shift 加速　 滚轮变焦　 1–9 地点　 B 全岛　 T 光照　 V 上层底盘　 H 隐藏　 F 返回</p></div>
+<div id="cut" class="layer" hidden><div id="cuttitle"></div><p id="line"></p><small>空格 / Enter　跳过</small></div>
+<div id="toast"></div>
+<div id="modal" class="layer" hidden><article><header><div class="eng">S K Y R E A C H　　 /　　 01</div><h2 id="head"></h2><button id="close">×</button></header><main id="body"></main></article></div>
+<script>window.addEventListener('error',e=>{let b=document.getElementById('boottext');if(b)b.textContent='加载失败，请使用支持 WebGL 2 的 Chrome 或 Edge 浏览器打开。 '+e.message})</script>
+<script src="vendor/materials.js"></script><script src="vendor/game.js"></script>
+</body></html>
